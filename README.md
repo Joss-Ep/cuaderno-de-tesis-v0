@@ -1,9 +1,9 @@
-# Ars Quaerendi · Maqueta v0.3.1
+# Ars Quaerendi · Maqueta v0.3.2
 
 Sitio estático de asesoría de investigación en revisión previa a la v1.
 
-La galería presenta imágenes generadas de personas ficticias y valoraciones y textos de muestra. Sus tres fichas están en `index.html`, y las imágenes en `assets/img/galeria-01.webp` a `galeria-03.webp`. Cada ficha debe actualizarse con una foto, una cita y una valoración autorizadas antes de presentarla como experiencia real.
+La galería contiene tres fichas de referencia en `index.html` con las imágenes `assets/img/galeria-01.webp` a `galeria-03.webp`. Para publicar un testimonio, sustituye la ficha de ejemplo por una foto, una cita y una valoración autorizadas.
 
-Los casos contienen datos simulados y formatos de muestra. Las visualizaciones se generan en `assets/reader-visuals.js` a partir de los mismos datos que muestran las tablas. Los servicios que aparecen en el cotizador se definen en `assets/quote.js` y sus opciones en `index.html`.
+Los casos son ejercicios de investigación. El ejemplo de Spearman usa 20 pares de rangos definidos en `assets/content.js`. La tabla, el gráfico y la ecuación usan esos mismos valores. Los servicios del cotizador se definen en `assets/quote.js` y sus opciones están en `index.html`.
 
 GitHub Pages sirve el sitio desde la raíz. Para revisarlo en local, abre `index.html`.

@@ -37,7 +37,7 @@ const quoteTools = (() => {
     const stage = clean(fields.etapa, 90);
     const detail = clean(fields.detalle, 600);
     const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec(clean(fields.fecha, 10));
-    const message = ['Hola, Ars Quaerendi. Quisiera solicitar una cotización.'];
+    const message = ['Hola, quisiera cotizar una asesoría con Ars Quaerendi.'];
     if (name) message.push('Nombre: ' + name);
     if (career) message.push('Carrera: ' + career);
     if (university) message.push('Universidad: ' + university);
