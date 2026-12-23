@@ -11,6 +11,10 @@
   const copyStatus = select('#copy-status');
   const reader = select('#reader');
   const readerContent = select('#reader-content');
+  const readerBody = select('.reader-body', reader);
+  const readerFigure = select('#reader-figure');
+  const readerFooter = select('#reader-footer');
+  const readerMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const readerQuote = select('#reader-quote');
   const quick = select('#quick-panel');
   const quickToggle = select('#quick-toggle');
@@ -118,7 +122,7 @@
     container.setAttribute('role', 'region');
     container.setAttribute('aria-label', caption);
     const table = document.createElement('table');
-    table.className = 'case-table';
+    table.className = 'case-table case-table--' + columns.length;
     table.createCaption().textContent = caption;
     const header = table.createTHead().insertRow();
     for (const title of columns) {
@@ -142,25 +146,52 @@
   }
 
   function read(entry, opener) {
-    if (!entry) return;
+    if (!entry || reader.open) return;
     readerOpener = opener;
     readerContact = entry.service;
     goToQuote = false;
     select('#reader-label').textContent = entry.label;
     select('#reader-title').textContent = entry.title;
     select('#reader-intro').textContent = entry.intro;
-    const blocks = entry.sections.flatMap(([title, text]) => {
+    reader.classList.toggle('reader-article', Boolean(entry.image));
+    readerFigure.hidden = !entry.image;
+    readerFigure.replaceChildren();
+    if (entry.image) {
+      const image = document.createElement('img');
+      image.src = 'assets/img/' + entry.image.name + '.webp';
+      image.alt = entry.image.alt;
+      image.width = 496;
+      image.height = 660;
+      readerFigure.append(image);
+    }
+    const blocks = entry.sections.map(([title, text]) => {
+      const section = document.createElement('section');
+      section.className = 'reader-text';
       const heading = document.createElement('h3');
       const description = document.createElement('p');
       heading.textContent = title;
       description.textContent = text;
-      return [heading, description];
+      section.append(heading, description);
+      return section;
     });
     if (entry.table) blocks.unshift(caseTable(entry.table));
+    const visual = readerVisuals.render(entry);
+    if (visual) blocks.unshift(visual);
     readerContent.replaceChildren(...blocks);
-    readerQuote.hidden = !readerContact;
+    readerFooter.hidden = !readerContact;
     reader.showModal();
-    reader.scrollTop = 0;
+    readerBody.scrollTop = 0;
+  }
+
+  function closeReading() {
+    if (!reader.open || reader.classList.contains('is-closing')) return;
+    if (readerMotion.matches) {
+      reader.close();
+      return;
+    }
+    reader.classList.add('is-closing');
+    // Keep the dialog active until the exit transition finishes.
+    window.setTimeout(() => reader.close(), 190);
   }
 
   all('[data-guide], [data-case], [data-info]').forEach((opener) => {
@@ -174,15 +205,26 @@
     });
   });
 
-  select('.close-reader').addEventListener('click', () => reader.close());
+  select('.close-reader').addEventListener('click', closeReading);
+  reader.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeReading();
+  });
   reader.addEventListener('click', (event) => {
     if (event.target !== reader) return;
     const area = reader.getBoundingClientRect();
     if (event.clientX < area.left || event.clientX > area.right ||
-        event.clientY < area.top || event.clientY > area.bottom) reader.close();
+        event.clientY < area.top || event.clientY > area.bottom) closeReading();
   });
   reader.addEventListener('close', () => {
-    if (!goToQuote) readerOpener?.focus({ preventScroll: true });
+    reader.classList.remove('is-closing');
+    if (!goToQuote) {
+      readerOpener?.focus({ preventScroll: true });
+      return;
+    }
+    window.location.hash = 'cotizar';
+    select('#cotizar').scrollIntoView();
+    quoteService.focus({ preventScroll: true });
   });
 
   function currentMessage() {
@@ -204,18 +246,34 @@
     link.addEventListener('click', () => chooseService(link.dataset.service));
   });
 
-  readerQuote.addEventListener('click', () => {
+  readerQuote.addEventListener('click', (event) => {
+    event.preventDefault();
     chooseService(readerContact);
     goToQuote = true;
-    reader.close();
+    closeReading();
   });
-  form.addEventListener('input', () => {
-    details.setCustomValidity('');
-    form.elements.carrera.setCustomValidity('');
-    form.elements.universidad.setCustomValidity('');
+
+  const academicKeys = ['carrera', 'universidad'];
+  function syncAcademicFields() {
+    academicKeys.forEach((key) => {
+      const show = quoteTools.isOther(form.elements[key].value);
+      const field = form.elements[key + '_otra'];
+      select('[data-other="' + key + '"]', form).hidden = !show;
+      field.disabled = !show;
+      field.required = show;
+      if (!show) field.setCustomValidity('');
+    });
+  }
+
+  function refreshForm(event) {
+    event.target.setCustomValidity?.('');
+    syncAcademicFields();
     updatePreview();
-  });
-  form.addEventListener('change', updatePreview);
+  }
+
+  form.addEventListener('input', refreshForm);
+  form.addEventListener('change', refreshForm);
+  syncAcademicFields();
   updatePreview();
 
   select('#copy-message').addEventListener('click', async () => {
@@ -239,7 +297,8 @@
       details.reportValidity();
       return;
     }
-    const blank = [form.elements.carrera, form.elements.universidad].find((field) => !field.value.trim());
+    const academicInputs = academicKeys.flatMap((key) => [form.elements[key], form.elements[key + '_otra']]);
+    const blank = academicInputs.find((field) => !field.disabled && !field.value.trim());
     if (blank) {
       blank.setCustomValidity('Escribe o selecciona una opción.');
       blank.reportValidity();

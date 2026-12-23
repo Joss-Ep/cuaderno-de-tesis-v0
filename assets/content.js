@@ -1,10 +1,24 @@
 'use strict';
 
+const rankExample = {
+  caption: 'Rangos simulados y diferencia al cuadrado',
+  columns: ['Caso', 'Gestión', 'Satisfacción', 'd²'],
+  rows: [
+    ['A', '1', '2', '1'],
+    ['B', '2', '1', '1'],
+    ['C', '3', '3', '0'],
+    ['D', '4', '5', '1'],
+    ['E', '5', '4', '1'],
+  ],
+};
+
 const readingContent = {
   guides: {
     tema: {
       label: 'Guía · Metodología',
       title: 'Cómo delimitar tu tema',
+      image: { name: 'guia-01', alt: 'Cuaderno con anotaciones junto a un lápiz y fichas de trabajo' },
+      visual: 'titulos',
       intro: 'La delimitación te ayuda a decidir qué observarás y qué información necesitas para responder.',
       service: 'metodologia',
       sections: [
@@ -17,6 +31,8 @@ const readingContent = {
     metodo: {
       label: 'Guía · Diseño',
       title: 'Elegir el método',
+      image: { name: 'guia-02', alt: 'Instrumentos impresos y tarjetas de investigación sobre una mesa' },
+      visual: 'metodos',
       intro: 'Tus objetivos indican qué información necesitas. El diseño determina cómo la obtendrás y qué podrás afirmar.',
       service: 'metodologia',
       sections: [
@@ -29,6 +45,8 @@ const readingContent = {
     resultados: {
       label: 'Guía · Análisis',
       title: 'Presentar resultados',
+      image: { name: 'guia-03', alt: 'Borrador impreso con un gráfico de dispersión ilustrativo' },
+      visual: 'spearman',
       intro: 'Ordena los hallazgos para que quien lee pueda seguir la relación entre cada objetivo y su resultado.',
       service: 'resultados',
       sections: [
@@ -43,6 +61,8 @@ const readingContent = {
     proyecto: {
       label: 'Muestra de trabajo · Proyecto',
       title: 'De un tema amplio a un proyecto delimitado',
+      image: { name: 'guia-01', alt: 'Cuaderno de investigación en un escritorio' },
+      visual: 'titulos',
       intro: 'Ejemplo ficticio. El tema inicial es «los trámites municipales». Esta matriz muestra cómo acotarlo y alinear cada elemento.',
       service: 'metodologia',
       table: {
@@ -63,19 +83,11 @@ const readingContent = {
     analisis: {
       label: 'Muestra de trabajo · Resultados',
       title: 'De la base de datos a un resultado explicable',
+      image: { name: 'guia-03', alt: 'Hoja impresa con un gráfico de resultados ilustrativo' },
+      visual: 'spearman',
       intro: 'Cinco pares de puntajes ordinales simulados sin empates. El objetivo del ejercicio es mostrar el cálculo de Spearman.',
       service: 'estadistica',
-      table: {
-        caption: 'Puntajes, rangos y diferencia al cuadrado',
-        columns: ['Caso', 'Rango gestión', 'Rango satisfacción', 'd²'],
-        rows: [
-          ['A', '1', '2', '1'],
-          ['B', '2', '1', '1'],
-          ['C', '3', '3', '0'],
-          ['D', '4', '5', '1'],
-          ['E', '5', '4', '1'],
-        ],
-      },
+      table: rankExample,
       sections: [
         ['Cálculo', 'Como no hay empates, la suma de las diferencias de rango al cuadrado es 4. Al sustituir en ρ = 1 − 6Σd²/[n(n² − 1)], con n = 5, se obtiene ρ = 0,80.'],
         ['Ejemplo de redacción', '«En los cinco pares simulados, la relación entre los rangos de gestión y satisfacción fue positiva (ρ = 0,80)». En un informe real, añade el tamaño de la muestra analizada y la inferencia que corresponda al diseño.'],
@@ -84,6 +96,8 @@ const readingContent = {
     defensa: {
       label: 'Muestra de trabajo · Sustentación',
       title: 'Del informe a una defensa con estructura',
+      image: { name: 'guia-02', alt: 'Documentos ordenados para preparar una exposición' },
+      visual: 'defensa',
       intro: 'Guion ilustrativo para una exposición de ocho minutos. Ajusta la distribución al reglamento y al tiempo asignado.',
       service: 'sustentacion',
       table: {

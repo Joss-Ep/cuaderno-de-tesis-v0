@@ -21,10 +21,18 @@ const quoteTools = (() => {
     return String(value ?? '').trim().slice(0, limit).replace(/[\uD800-\uDFFF]/gu, '\uFFFD');
   }
 
+  function isOther(value) {
+    return String(value ?? '').trim().toLowerCase() === 'otro';
+  }
+
+  function academicField(selected, custom, length) {
+    return isOther(selected) ? clean(custom, length) : clean(selected, length);
+  }
+
   function buildMessage(fields) {
     const name = clean(fields.nombre, 80);
-    const career = clean(fields.carrera, 100);
-    const university = clean(fields.universidad, 120);
+    const career = academicField(fields.carrera, fields.carrera_otra, 100);
+    const university = academicField(fields.universidad, fields.universidad_otra, 120);
     const service = Object.hasOwn(services, fields.servicio) ? services[fields.servicio] : '';
     const stage = clean(fields.etapa, 90);
     const detail = clean(fields.detalle, 600);
@@ -45,7 +53,7 @@ const quoteTools = (() => {
     return new URL('https://wa.me/' + number + (message ? '?text=' + encodeURIComponent(message) : '')).href;
   }
 
-  return { services, buildMessage, whatsappUrl };
+  return { services, isOther, buildMessage, whatsappUrl };
 })();
 
 if (typeof module === 'object' && module.exports) module.exports = quoteTools;
