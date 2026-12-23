@@ -111,6 +111,36 @@
     search.focus();
   });
 
+  function caseTable({ caption, columns, rows }) {
+    const container = document.createElement('div');
+    container.className = 'case-table-wrap';
+    container.tabIndex = 0;
+    container.setAttribute('role', 'region');
+    container.setAttribute('aria-label', caption);
+    const table = document.createElement('table');
+    table.className = 'case-table';
+    table.createCaption().textContent = caption;
+    const header = table.createTHead().insertRow();
+    for (const title of columns) {
+      const cell = document.createElement('th');
+      cell.scope = 'col';
+      cell.textContent = title;
+      header.append(cell);
+    }
+    const body = table.createTBody();
+    for (const values of rows) {
+      const row = body.insertRow();
+      values.forEach((value, index) => {
+        const cell = document.createElement(index === 0 ? 'th' : 'td');
+        if (index === 0) cell.scope = 'row';
+        cell.textContent = value;
+        row.append(cell);
+      });
+    }
+    container.append(table);
+    return container;
+  }
+
   function read(entry, opener) {
     if (!entry) return;
     readerOpener = opener;
@@ -126,6 +156,7 @@
       description.textContent = text;
       return [heading, description];
     });
+    if (entry.table) blocks.unshift(caseTable(entry.table));
     readerContent.replaceChildren(...blocks);
     readerQuote.hidden = !readerContact;
     reader.showModal();
@@ -180,6 +211,8 @@
   });
   form.addEventListener('input', () => {
     details.setCustomValidity('');
+    form.elements.carrera.setCustomValidity('');
+    form.elements.universidad.setCustomValidity('');
     updatePreview();
   });
   form.addEventListener('change', updatePreview);
@@ -206,6 +239,12 @@
       details.reportValidity();
       return;
     }
+    const blank = [form.elements.carrera, form.elements.universidad].find((field) => !field.value.trim());
+    if (blank) {
+      blank.setCustomValidity('Escribe o selecciona una opción.');
+      blank.reportValidity();
+      return;
+    }
     const target = new FormData(form).get('contacto');
     const link = document.createElement('a');
     link.href = quoteTools.whatsappUrl(target, currentMessage());
@@ -214,6 +253,70 @@
     link.click();
   });
 
+  function initGallery() {
+    const gallery = select('.experience-gallery');
+    const slides = all('.gallery-slide', gallery);
+    const controls = select('.gallery-controls', gallery);
+    const position = select('.gallery-position', gallery);
+    const status = select('.gallery-status', gallery);
+    const toggle = select('[data-gallery="pause"]', gallery);
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let playing = !motion.matches;
+    let visible = !('IntersectionObserver' in window);
+    let hovered = false;
+    let timer;
+
+    function show(index, announce) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-current', i === current);
+        slide.setAttribute('aria-hidden', String(i !== current));
+      });
+      const label = (current + 1) + ' de ' + slides.length;
+      position.textContent = label;
+      if (announce) status.textContent = 'Fotografía ' + label + '.';
+    }
+
+    function schedule() {
+      window.clearTimeout(timer);
+      toggle.textContent = playing ? 'Pausar galería' : 'Reproducir galería';
+      if (!playing || !visible || hovered || document.hidden || gallery.contains(document.activeElement)) return;
+      timer = window.setTimeout(() => {
+        show(current + 1, false);
+        schedule();
+      }, 6500);
+    }
+
+    controls.addEventListener('click', (event) => {
+      const command = event.target.closest('[data-gallery]')?.dataset.gallery;
+      if (command === 'pause') {
+        playing = !playing;
+      } else if (command) {
+        show(current + (command === 'next' ? 1 : -1), true);
+      }
+      schedule();
+    });
+    gallery.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') hovered = true;
+      schedule();
+    });
+    gallery.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+    gallery.addEventListener('focusin', schedule);
+    gallery.addEventListener('focusout', () => requestAnimationFrame(schedule));
+    motion.addEventListener('change', ({ matches }) => {
+      if (matches) playing = false;
+      schedule();
+    });
+    document.addEventListener('visibilitychange', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: 0.2 }).observe(gallery);
+    }
+    controls.hidden = false;
+    schedule();
+  }
+
+  initGallery();
   select('.send-button').disabled = false;
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer = new IntersectionObserver((entries) => {

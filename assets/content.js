@@ -4,7 +4,7 @@ const readingContent = {
   guides: {
     tema: {
       label: 'Guía · Metodología',
-      title: 'De una idea a una pregunta',
+      title: 'Cómo delimitar tu tema',
       intro: 'La delimitación te ayuda a decidir qué observarás y qué información necesitas para responder.',
       service: 'metodologia',
       sections: [
@@ -41,36 +41,66 @@ const readingContent = {
   },
   cases: {
     proyecto: {
-      label: 'Ejemplo de trabajo · Proyecto',
+      label: 'Muestra de trabajo · Proyecto',
       title: 'De un tema amplio a un proyecto delimitado',
-      intro: 'Situación ilustrativa. Una estudiante tiene un primer tema sobre satisfacción del usuario y debe formular su proyecto de tesis.',
+      intro: 'Ejemplo ficticio. El tema inicial es «los trámites municipales». Esta matriz muestra cómo acotarlo y alinear cada elemento.',
       service: 'metodologia',
+      table: {
+        caption: 'Mini matriz de consistencia',
+        columns: ['Elemento', 'Aplicación en el ejemplo'],
+        rows: [
+          ['Título', 'Tiempo de atención y satisfacción de los usuarios de la oficina de trámites de una municipalidad distrital, 2027.'],
+          ['Pregunta', '¿Qué relación existe entre el tiempo de atención y la satisfacción de los usuarios de esa oficina en 2027?'],
+          ['Objetivo general', 'Determinar la relación entre el tiempo de atención y la satisfacción de los usuarios de esa oficina en 2027.'],
+          ['Diseño y unidad', 'Cuantitativo, no experimental, transversal y correlacional. Cada unidad es un usuario atendido durante el periodo de campo.'],
+          ['Indicadores', 'Minutos de espera registrados por atención y puntaje de satisfacción de una encuesta vinculada al mismo usuario.'],
+        ],
+      },
       sections: [
-        ['Qué se revisaría', 'El tema inicial, el formato de la universidad y la disponibilidad de participantes o registros.'],
-        ['Cómo se abordaría', 'Se revisaría el alcance de la pregunta y se comprobaría su correspondencia con los objetivos, las variables y el diseño.'],
-        ['Qué podría preparar para su revisión', 'Una matriz de consistencia comentada y una lista de decisiones para conversar con su asesor.'],
+        ['Decisión verificable', 'Antes de arrancar, comprueba que puedes vincular ambos registros mediante un código de atención anonimizado. Si no puedes vincularlos, revisa el diseño y las fuentes antes de aprobar el plan de análisis.'],
       ],
     },
     analisis: {
-      label: 'Ejemplo de trabajo · Resultados',
-      title: 'De la base de datos a un informe claro',
-      intro: 'Situación ilustrativa. Un estudiante ya aplicó su encuesta y tiene respuestas en una hoja de cálculo.',
+      label: 'Muestra de trabajo · Resultados',
+      title: 'De la base de datos a un resultado explicable',
+      intro: 'Cinco pares de puntajes ordinales simulados sin empates. El objetivo del ejercicio es mostrar el cálculo de Spearman.',
       service: 'estadistica',
+      table: {
+        caption: 'Puntajes, rangos y diferencia al cuadrado',
+        columns: ['Caso', 'Rango gestión', 'Rango satisfacción', 'd²'],
+        rows: [
+          ['A', '1', '2', '1'],
+          ['B', '2', '1', '1'],
+          ['C', '3', '3', '0'],
+          ['D', '4', '5', '1'],
+          ['E', '5', '4', '1'],
+        ],
+      },
       sections: [
-        ['Qué se revisaría', 'Ítems, escala, codificación, casos incompletos y objetivos del informe.'],
-        ['Cómo se abordaría', 'Se documentaría la limpieza y se decidiría el análisis a partir del diseño, las escalas y los supuestos que correspondan.'],
-        ['Qué podría preparar para su revisión', 'Tablas por objetivo, gráficos pertinentes y un texto que explique cada resultado con sus límites.'],
+        ['Cálculo', 'Como no hay empates, la suma de las diferencias de rango al cuadrado es 4. Al sustituir en ρ = 1 − 6Σd²/[n(n² − 1)], con n = 5, se obtiene ρ = 0,80.'],
+        ['Ejemplo de redacción', '«En los cinco pares simulados, la relación entre los rangos de gestión y satisfacción fue positiva (ρ = 0,80)». En un informe real, añade el tamaño de la muestra analizada y la inferencia que corresponda al diseño.'],
       ],
     },
     defensa: {
-      label: 'Ejemplo de trabajo · Sustentación',
+      label: 'Muestra de trabajo · Sustentación',
       title: 'Del informe a una defensa con estructura',
-      intro: 'Situación ilustrativa. Una tesista tiene el informe listo y debe preparar su exposición.',
+      intro: 'Guion ilustrativo para una exposición de ocho minutos. Ajusta la distribución al reglamento y al tiempo asignado.',
       service: 'sustentacion',
+      table: {
+        caption: 'Guion de ocho minutos',
+        columns: ['Tiempo', 'Bloque', 'Qué explicar'],
+        rows: [
+          ['1 min', 'Problema', 'Qué estudiaste, en quiénes y por qué.'],
+          ['1 min', 'Objetivo', 'Qué relación te propusiste examinar.'],
+          ['2 min', 'Método', 'Diseño, participantes, instrumento y elección del análisis.'],
+          ['2 min', 'Resultados', 'Un hallazgo por objetivo y la evidencia que lo sustenta.'],
+          ['1 min', 'Conclusión', 'La respuesta a la pregunta de investigación.'],
+          ['1 min', 'Alcance', 'Qué limitaciones afectan la interpretación.'],
+        ],
+      },
       sections: [
-        ['Qué se revisaría', 'El informe, el formato de presentación, la duración disponible y las observaciones recibidas.'],
-        ['Cómo se abordaría', 'Se ajustaría el guion para conectar problema, método y hallazgos. Luego se practicarían preguntas sobre decisiones, interpretación y limitaciones.'],
-        ['Qué podría preparar para su revisión', 'Un esquema de diapositivas, un guion breve y preguntas para practicar antes de sustentar.'],
+        ['Pregunta de práctica del jurado', '¿Por qué hablas de relación y evitas atribuir un efecto?'],
+        ['Respuesta modelo', '«Observé las variables en un corte temporal y sin asignar una intervención. El análisis estima su asociación en la muestra. Para atribuir un efecto necesitaría un diseño que sostenga esa inferencia».'],
       ],
     },
   },

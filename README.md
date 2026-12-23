@@ -1,5 +1,9 @@
-# Cuaderno de tesis · Maqueta v0
+# Ars Quaerendi · Maqueta v0.1
 
-Vista previa para revisar el diseño, la navegación y el flujo de cotización antes de la versión 1. La franja superior de la página permite abrir un borrador de comentarios en WhatsApp.
+Sitio estático de asesoría de investigación en revisión previa a la v1. El nombre Ars Quaerendi es provisional.
 
-La maqueta es un sitio estático. GitHub Pages sirve los archivos desde la raíz. Para revisarla en local, abre `index.html`.
+La galería presenta imágenes generadas de personas ficticias y valoraciones y textos de muestra. Sus tres fichas están en `index.html`, y las imágenes en `assets/img/galeria-01.webp` a `galeria-03.webp`. Cada ficha debe actualizarse con una foto, una cita y una valoración autorizadas antes de presentarla como experiencia real.
+
+Los casos contienen datos simulados y formatos de muestra. Los servicios que aparecen en el cotizador se definen en `assets/quote.js` y sus opciones en `index.html`.
+
+GitHub Pages sirve el sitio desde la raíz. Para revisarlo en local, abre `index.html`.

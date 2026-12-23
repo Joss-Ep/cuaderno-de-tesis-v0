@@ -9,6 +9,11 @@ const quoteTools = (() => {
     resultados: 'Tablas y visualización',
     revision: 'Observaciones y formato',
     sustentacion: 'Preparación de sustentación',
+    tema_titulo: 'Formulación de tema y título',
+    proyecto_sin_titulo: 'Proyecto completo sin título',
+    proyecto_con_titulo: 'Proyecto completo con título',
+    informe_final: 'Informe final completo',
+    integral: 'Acompañamiento integral de tesis',
     otro: 'Otro trabajo o consulta',
   });
 
@@ -18,12 +23,16 @@ const quoteTools = (() => {
 
   function buildMessage(fields) {
     const name = clean(fields.nombre, 80);
+    const career = clean(fields.carrera, 100);
+    const university = clean(fields.universidad, 120);
     const service = Object.hasOwn(services, fields.servicio) ? services[fields.servicio] : '';
     const stage = clean(fields.etapa, 90);
     const detail = clean(fields.detalle, 600);
     const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec(clean(fields.fecha, 10));
-    const message = ['Hola, Cuaderno de tesis. Quisiera solicitar una cotización.'];
+    const message = ['Hola, Ars Quaerendi. Quisiera solicitar una cotización.'];
     if (name) message.push('Nombre: ' + name);
+    if (career) message.push('Carrera: ' + career);
+    if (university) message.push('Universidad: ' + university);
     if (service) message.push('Servicio: ' + service);
     if (stage) message.push('Etapa: ' + stage);
     if (date) message.push('Fecha de entrega: ' + [date[3], date[2], date[1]].join('/'));
