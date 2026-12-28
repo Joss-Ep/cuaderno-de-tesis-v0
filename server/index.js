@@ -34,7 +34,7 @@ const policy = [
   "frame-ancestors 'none'",
   "form-action 'self'",
 ].join('; ');
-const sourcePagesUrl = 'https://joss-ep.github.io/cuaderno-de-tesis-v0/';
+const sourceSiteUrl = 'https://ars-quaerendi.onrender.com/';
 
 function makeApp(db, options = {}) {
   const { production = false, setupToken = '', demo = false, publicUrl = '' } = options;
@@ -79,11 +79,13 @@ function makeApp(db, options = {}) {
   }
 
   async function sendPage(request, response, path) {
-    const url = (pageOrigin(publicUrl) || sourcePagesUrl.slice(0, -1)) + '/';
+    const url = (pageOrigin(publicUrl) || sourceSiteUrl.slice(0, -1)) + '/';
     const file = join(root, path);
     const contents = await readFile(file, 'utf8');
-    const withDomain = contents.replaceAll(sourcePagesUrl, url);
-    const body = path === 'index.html' ? renderHome(withDomain, await crm.catalog()) : withDomain;
+    const withDomain = contents.replaceAll(sourceSiteUrl, url);
+    const body = path === 'index.html' ? renderHome(
+      withDomain.replace('href="' + url + 'panel/"', 'href="panel/"'), await crm.catalog()
+    ) : withDomain;
     response.writeHead(200, { 'Content-Type': assetTypes[extname(file)] });
     response.end(request.method === 'HEAD' ? undefined : body);
   }
