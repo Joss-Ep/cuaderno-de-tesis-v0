@@ -77,3 +77,49 @@ dialog::backdrop{background:#241b14aa}
   .access-caption{font-size:1.5rem}
 }
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+
+/* Escritorio de trabajo */
+.desk{display:grid;grid-template-columns:minmax(9.5rem,13.25rem) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);margin-top:1.75rem;align-items:start}
+.desk-content{min-width:0}
+.desk-content>#feedback:empty{display:none}
+.desk .tabs{display:grid;gap:.32rem;margin:0;padding:.42rem;border:1px solid var(--rule);border-radius:.4rem;background:#f0e8da}
+.desk .tabs button{text-align:left;border-color:transparent;background:transparent;padding-inline:.85rem}
+.desk .tabs button:hover{background:var(--ivory)}
+.desk .tabs [aria-current=page]{color:#71342a;border-color:#b58d79;background:var(--ivory)}
+.overview-lead{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:1rem}
+.overview-lead .muted{margin-top:.35rem}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.2rem),1fr));gap:.7rem;margin-bottom:1.1rem}
+.metric{min-width:0;display:grid;gap:.25rem;text-align:left;padding:.8rem 1rem;border:1px solid var(--rule);border-radius:.35rem;background:var(--ivory)}
+.metric strong{font:700 clamp(1.35rem,2.4vw,2rem)/1.2 var(--serif);overflow-wrap:anywhere}
+.metric span{font-size:.81rem;color:var(--muted)}
+.metric.urgent strong{color:var(--accent)}
+.agenda .section-top h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+.record[data-priority=alta]{border-left:.24rem solid var(--accent)}
+.record .stale{color:#8c3529;font-weight:700}
+.toolbar{grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));padding:.8rem;background:var(--paper);border-radius:.3rem}
+.toolbar button{justify-self:start}
+.mail-state{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;background:#f3eadd;padding:1rem;border:1px solid var(--rule);border-radius:.3rem;margin-block:1.15rem}
+.gmail-actions,.history-actions{justify-content:start}
+.redirect-uri{display:block;margin-block:.65rem;padding:.6rem;border:1px solid var(--rule);border-radius:.25rem;overflow-wrap:anywhere}
+#gmail-help p{margin-top:.45rem}
+.history-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-block:1rem}
+.link-button{display:inline-flex;min-height:2.75rem;align-items:center;padding:.45rem .7rem;border:1px solid var(--rule);border-radius:.3rem;background:var(--ivory);font-weight:700;text-decoration:none}
+.link-button:hover{border-color:var(--accent)}
+.note-editor{margin-bottom:1rem}
+.note-editor button{justify-self:start}
+.timeline{list-style:none;padding:0;margin:1rem 0 0;border-top:1px solid var(--rule)}
+.timeline li{padding:.75rem .1rem;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.timeline .muted{font-size:.8rem}
+.timeline .activity-text{white-space:pre-wrap;margin-top:.3rem}
+@media(max-width:52rem){
+  .desk{grid-template-columns:minmax(0,1fr);gap:.9rem}
+  .desk .tabs{display:flex;padding:.35rem;flex-wrap:wrap}
+  .desk .tabs button{text-align:center}
+}
+@media(max-width:38rem){
+  .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:23rem){
+  .toolbar{grid-template-columns:minmax(0,1fr)}
+}

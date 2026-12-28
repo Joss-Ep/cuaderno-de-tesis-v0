@@ -1,4 +1,4 @@
-# Ars Quaerendi · v1.0
+# Ars Quaerendi · v1.1
 
 Sitio público de asesoría de tesis y panel privado de proyectos y servicios.
 
@@ -14,7 +14,8 @@ El sitio usa HTML, CSS y JavaScript sin compilación. Node.js sirve las páginas
 
 1. Abre `/panel/` en el sitio de Render. En el primer acceso, consulta el código privado `ADMIN_SETUP_TOKEN` en la pestaña **Environment** del servicio.
 2. Escribe tu nombre, el código y una contraseña de al menos 14 caracteres. El usuario inicial es `admin`. Tras crear la cuenta, el código inicial queda desactivado.
-3. Usa **Proyectos** para registrar, buscar, actualizar y archivar encargos. En **Servicios** puedes cambiar qué aparece en el catálogo y el cotizador. En **Mi perfil** puedes cambiar tu nombre, usuario, correo y contraseña.
+3. En **Equipo**, la cuenta administradora puede crear colaboradores, editar sus datos, desactivar accesos y asignar contraseñas temporales. El colaborador cambia su contraseña al iniciar su primera sesión. Las cuentas de colaborador pueden trabajar con proyectos y consultar los servicios.
+4. Usa **Resumen** para ver entregas, seguimientos y saldos. En **Proyectos** registra encargos, asigna responsables, actualiza estados y lleva una bitácora de notas. Los importes se registran en soles. En **Servicios** puedes cambiar qué aparece en el catálogo y el cotizador.
 
 El enlace de GitHub Pages es una segunda entrada al sitio público. El sitio de Render publica el catálogo directamente desde PostgreSQL. En GitHub Pages, el catálogo incluido en el HTML sirve de respaldo si no se puede contactar con Render.
 
@@ -37,3 +38,13 @@ La cuenta de prueba `admin` con contraseña `admin` se crea solo si activas `LOC
 El archivo `render.yaml` describe el servicio. Configura `DATABASE_URL` y `ADMIN_SETUP_TOKEN` como variables privadas. Render proporciona `PORT` y `RENDER_EXTERNAL_URL`. Para un dominio propio, usa `PUBLIC_URL` con la URL HTTPS canónica y actualiza la copia de GitHub Pages. `/healthz` comprueba que el servicio puede consultar el catálogo en PostgreSQL.
 
 Los testimonios se publican con fotografías referenciales. Los ejercicios de investigación tienen sus propias tablas y visualizaciones, definidas en `assets/content.js`.
+
+## Conectar Gmail
+
+La sección **Correo** está disponible para el administrador. Permite enviar mensajes de seguimiento y entrega a la dirección registrada en el proyecto, con confirmación antes del envío. El panel guarda en el historial el asunto y el destinatario de los mensajes confirmados por Gmail.
+
+1. [Habilita Gmail API en Google Cloud](https://console.cloud.google.com/apis/library/gmail.googleapis.com) y crea un cliente OAuth de tipo **Aplicación web**. Registra exactamente `https://ars-quaerendi.onrender.com/api/admin/gmail/callback` como URI de redirección. Si la aplicación está en modo de pruebas, añade el Gmail remitente como usuario de prueba.
+2. En **Environment** de Render, define `GOOGLE_OAUTH_CLIENT_ID` y `GOOGLE_OAUTH_CLIENT_SECRET`. Mantén `GMAIL_TOKEN_KEY` como clave privada de 32 bytes en base64url. Si otro entorno aún no la tiene, genérala con `node -p "require('node:crypto').randomBytes(32).toString('base64url')"` y guárdala en ese entorno.
+3. Después del despliegue, abre **Correo**, pulsa **Conectar Gmail** y autoriza la cuenta remitente. Desde **Seguimiento** de un proyecto con correo registrado, pulsa **Preparar correo**.
+
+La integración solicita permiso de envío y la identidad de la cuenta. Las plantillas también pueden abrirse como borradores en una aplicación de correo. Los correos directos requieren una acción explícita en el panel.

@@ -8,6 +8,7 @@ const { Pool } = require('pg');
 const { HttpError, json } = require('./http');
 const { createAuth } = require('./auth');
 const { createCrm } = require('./crm');
+const { createMailer } = require('./gmail');
 const { renderHome, pageOrigin, mirrorOrigin } = require('./public');
 
 const root = join(__dirname, '..');
@@ -40,6 +41,7 @@ function makeApp(db, options = {}) {
   const { production = false, setupToken = '', demo = false, publicUrl = '' } = options;
   const auth = createAuth(db, { secure: production, setupToken, demo });
   const crm = createCrm(db);
+  const gmail = createMailer(db, crm, auth, { publicUrl, ...options.gmail });
 
   function checkOrigin(request) {
     const expected = pageOrigin(publicUrl) || 'http://' + request.headers.host;
@@ -62,18 +64,38 @@ function makeApp(db, options = {}) {
     if (pathname === '/api/admin/login' && method === 'POST') return auth.login(request, response);
     if (pathname === '/api/admin/logout' && method === 'POST') return auth.logout(request, response);
 
-    const admin = await auth.getSession(request);
-    if (!admin) throw new HttpError(401, 'Inicia sesión para continuar.');
-    if (pathname === '/api/admin/profile' && method === 'PUT') return auth.profile(request, response, admin);
+    const account = await auth.getSession(request);
+    if (!account) throw new HttpError(401, 'Inicia sesión para continuar.');
+    if (pathname === '/api/admin/profile' && method === 'PUT') return auth.profile(request, response, account);
+    if (account.must_change) throw new HttpError(403, 'Cambia tu contraseña temporal en Mi perfil.');
+    const manager = account.role === 'admin';
+    const restricted = pathname.startsWith('/api/admin/team') || pathname.startsWith('/api/admin/gmail') ||
+      (pathname.startsWith('/api/admin/services') && method !== 'GET') || pathname.endsWith('/email');
+    if (!manager && restricted) throw new HttpError(403, 'Esta acción está reservada para la administración.');
+    if (pathname === '/api/admin/overview' && method === 'GET') return crm.overview(response);
+    if (pathname === '/api/admin/assignees' && method === 'GET') return crm.teamDirectory(response);
+    if (pathname === '/api/admin/team' && method === 'GET') return auth.listMembers(response);
+    if (pathname === '/api/admin/team' && method === 'POST') return auth.saveMember(request, response);
+    const member = /^\/api\/admin\/team\/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/.exec(pathname);
+    if (member && method === 'PUT') return auth.saveMember(request, response, member[1]);
+    if (pathname === '/api/admin/gmail' && method === 'GET') return gmail.status(response);
+    if (pathname === '/api/admin/gmail/connect' && method === 'POST') return gmail.connect(request, response);
+    if (pathname === '/api/admin/gmail/disconnect' && method === 'POST') return gmail.disconnect(request, response);
+    if (pathname === '/api/admin/gmail/callback' && method === 'GET') return gmail.callback(request, response, searchParams);
     if (pathname === '/api/admin/services' && method === 'GET') return crm.listServices(response);
     if (pathname === '/api/admin/services' && method === 'POST') return crm.saveService(request, response);
-    if (pathname === '/api/admin/projects' && method === 'GET') return crm.listProjects(response, searchParams);
-    if (pathname === '/api/admin/projects' && method === 'POST') return crm.saveProject(request, response);
+    if (pathname === '/api/admin/projects' && method === 'GET') return crm.listProjects(response, searchParams, account);
+    if (pathname === '/api/admin/projects' && method === 'POST') return crm.saveProject(request, response, null, account);
     const service = /^\/api\/admin\/services\/([a-z][a-z0-9_-]{1,63})$/.exec(pathname);
     if (service && method === 'PUT') return crm.saveService(request, response, service[1]);
-    const project = /^\/api\/admin\/projects\/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})(\/archive)?$/.exec(pathname);
-    if (project && method === 'PUT') {
-      return project[2] ? crm.archiveProject(request, response, project[1]) : crm.saveProject(request, response, project[1]);
+    const project = /^\/api\/admin\/projects\/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})(?:\/(archive|notes|email))?$/.exec(pathname);
+    if (project) {
+      const [, id, action] = project;
+      if (!action && method === 'GET') return crm.showProject(response, id);
+      if (!action && method === 'PUT') return crm.saveProject(request, response, id, account);
+      if (action === 'archive' && method === 'PUT') return crm.archiveProject(request, response, id, account);
+      if (action === 'notes' && method === 'POST') return crm.noteProject(request, response, id, account);
+      if (action === 'email' && method === 'POST') return gmail.send(request, response, id, account);
     }
     throw new HttpError(404, 'Recurso no encontrado.');
   }
@@ -101,8 +123,8 @@ function makeApp(db, options = {}) {
     if (path.startsWith('/api/')) return api(request, response, url);
     if (!['GET', 'HEAD'].includes(request.method)) throw new HttpError(405, 'Método no permitido.');
     if (path === '/healthz') {
-      await db.query('SELECT 1 FROM ars.services LIMIT 1');
-      return json(response, 200, { ok: true, version: '1.0.0' });
+      await db.query('SELECT 1 FROM ars.members LEFT JOIN ars.gmail_connection ON true LIMIT 1');
+      return json(response, 200, { ok: true, version: '1.1.0' });
     }
     if (path === '/' || path === '/index.html') return sendPage(request, response, 'index.html');
     if (path === '/robots.txt' || path === '/sitemap.xml') return sendPage(request, response, path.slice(1));
@@ -154,7 +176,14 @@ async function main() {
   }
   const db = new Pool({ connectionString, max: 6, connectionTimeoutMillis: 10000, idleTimeoutMillis: 30000 });
   db.on('error', error => console.error('Conexión PostgreSQL:', error.code || error.name));
-  const { server, seedDemo } = makeApp(db, { production, setupToken, demo, publicUrl });
+  const { server, seedDemo } = makeApp(db, {
+    production, setupToken, demo, publicUrl,
+    gmail: {
+      clientId: process.env.GOOGLE_OAUTH_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_OAUTH_CLIENT_SECRET,
+      tokenKey: process.env.GMAIL_TOKEN_KEY,
+    },
+  });
   await seedDemo();
   const port = Number(process.env.PORT || 3000);
   server.listen(port, production ? '0.0.0.0' : '127.0.0.1', () => console.log('Ars Quaerendi escucha en el puerto ' + port));

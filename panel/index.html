@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Panel de gestión | Ars Quaerendi</title>
   <link rel="icon" href="../assets/img/favicon.png" type="image/png">
-  <link rel="stylesheet" href="admin.css?v=1.0.0">
-  <script src="admin.js?v=1.0.0" defer></script>
+  <link rel="stylesheet" href="admin.css?v=1.1.0">
+  <script src="admin.js?v=1.1.0" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -45,13 +45,22 @@
         <div><p class="kicker">GESTIÓN INTERNA</p><h1 id="workspace-title">Panel de gestión</h1><p class="muted" id="welcome"></p></div>
         <button type="button" id="logout">Cerrar sesión</button>
       </div>
-      <nav class="tabs" aria-label="Secciones del panel">
-        <button type="button" data-view="projects" aria-current="page">Proyectos</button>
+      <div class="desk"><nav class="tabs" aria-label="Secciones del panel">
+        <button type="button" data-view="overview" aria-current="page">Resumen</button><button type="button" data-view="projects">Proyectos</button>
         <button type="button" data-view="services">Servicios</button>
-        <button type="button" data-view="profile">Mi perfil</button>
+        <button type="button" data-view="team" data-admin hidden>Equipo</button><button type="button" data-view="gmail" data-admin hidden>Correo</button><button type="button" data-view="profile">Mi perfil</button>
       </nav>
+      <div class="desk-content">
       <p class="message" id="feedback" role="status"></p>
-      <section class="sheet" id="view-projects" aria-labelledby="projects-title">
+      <section id="view-overview" aria-labelledby="overview-title">
+        <div class="overview-lead"><div><h2 id="overview-title">Seguimiento</h2><p class="muted" id="overview-date"></p></div><button class="primary" type="button" id="overview-new">Nuevo proyecto</button></div>
+        <div class="metrics" id="metrics" aria-label="Indicadores de proyectos"></div>
+        <section class="sheet agenda" aria-labelledby="agenda-title">
+          <div class="section-top"><div><h2 id="agenda-title">Agenda de trabajo</h2><p class="muted">Entregas y seguimientos vencidos o previstos en los próximos siete días.</p></div><button type="button" id="browse-projects">Ver proyectos</button></div>
+          <div id="agenda-list" class="records"></div>
+        </section>
+      </section>
+      <section class="sheet" id="view-projects" hidden aria-labelledby="projects-title">
         <div class="section-top">
           <div><h2 id="projects-title">Proyectos</h2><p class="muted">Revisa el estado, las fechas y las notas de cada encargo.</p></div>
           <button class="primary" type="button" id="new-project">Nuevo proyecto</button>
@@ -59,7 +68,9 @@
         <form class="toolbar" id="project-filters" role="search" aria-label="Filtrar proyectos">
           <label>Buscar <input type="search" name="q" maxlength="100" placeholder="Proyecto, cliente o universidad"></label>
           <label>Estado <select name="status"><option value="">Todos los estados</option><option value="consulta">Consulta</option><option value="cotizado">Cotizado</option><option value="en_curso">En curso</option><option value="revision">En revisión</option><option value="cerrado">Cerrado</option></select></label>
+          <label>Seguimiento <select name="queue"><option value="">Cualquier fecha</option><option value="overdue">Entregas vencidas</option><option value="due_soon">Entregas en los próximos 7 días</option><option value="followup">Seguimientos pendientes</option><option value="priority">Prioridad alta</option></select></label>
           <label class="check"><input type="checkbox" name="archived"> Ver archivados</label>
+          <label class="check" id="mine-filter" hidden><input type="checkbox" name="mine"> Solo mis proyectos</label>
           <button type="submit">Aplicar filtros</button>
         </form>
         <div id="project-list" class="records"></div>
@@ -68,13 +79,31 @@
       <section class="sheet" id="view-services" hidden aria-labelledby="services-title">
         <div class="section-top">
           <div><h2 id="services-title">Servicios</h2><p class="muted">Edita el catálogo que los visitantes ven y eligen al cotizar.</p></div>
-          <button class="primary" type="button" id="new-service">Nuevo servicio</button>
+          <button class="primary" type="button" id="new-service" data-admin hidden>Nuevo servicio</button>
         </div>
         <div id="service-list" class="records"></div>
       </section>
+      <section class="sheet" id="view-team" hidden aria-labelledby="team-title">
+        <div class="section-top"><div><h2 id="team-title">Equipo</h2><p class="muted">Crea cuentas de colaborador y gestiona sus accesos.</p></div><button class="primary" type="button" id="new-member">Nueva cuenta</button></div>
+        <div id="member-list" class="records"></div>
+      </section>
+      <section class="sheet" id="view-gmail" hidden aria-labelledby="gmail-title">
+        <h2 id="gmail-title">Correo de trabajo</h2>
+        <p class="muted">Vincula un Gmail para enviar mensajes y recordatorios desde la ficha de un proyecto.</p>
+        <div class="mail-state"><p id="gmail-state" role="status">Consultando conexión…</p><div class="actions gmail-actions">
+          <button class="primary" id="gmail-connect" type="button" hidden>Conectar Gmail</button>
+          <button id="gmail-disconnect" type="button" hidden>Desvincular Gmail</button>
+        </div></div>
+        <div id="gmail-help" hidden>
+          <h3>Configurar las credenciales</h3>
+          <p class="muted">En Google Cloud, habilita Gmail API y crea un cliente OAuth de tipo Aplicación web. Registra esta URI de redirección.</p>
+          <code class="redirect-uri" id="gmail-uri"></code>
+          <p class="muted">Agrega <code>GOOGLE_OAUTH_CLIENT_ID</code> y <code>GOOGLE_OAUTH_CLIENT_SECRET</code> en el servicio de Render. Después podrás conectar la cuenta aquí.</p>
+        </div>
+      </section>
       <section class="sheet" id="view-profile" hidden aria-labelledby="profile-title">
         <h2 id="profile-title">Mi perfil</h2>
-        <p class="muted">Configura tu nombre, usuario, correo y contraseña.</p>
+        <p class="muted" id="profile-intro">Configura tu perfil y contraseña.</p>
         <form class="editor profile" id="profile-form">
           <label>Nombre <input name="name" autocomplete="name" required maxlength="100"></label>
           <label>Usuario <input name="username" autocomplete="username" required maxlength="40" minlength="3" pattern="[a-z0-9_][a-z0-9_.\-]{2,39}"></label>
@@ -85,6 +114,7 @@
           <div class="actions wide"><button type="submit" class="primary">Guardar perfil</button></div>
         </form>
       </section>
+      </div></div>
     </section>
   </main>
   <dialog id="project-dialog" aria-labelledby="project-editor-title">
@@ -92,13 +122,20 @@
       <div class="dialog-title wide"><h2 id="project-editor-title">Proyecto</h2><button type="button" data-close aria-label="Cerrar edición de proyecto">×</button></div>
       <label class="wide">Nombre del proyecto <input name="title" required maxlength="180" autofocus></label>
       <label>Cliente <input name="client" required maxlength="150"></label>
-      <label>Contacto <input name="contact" maxlength="120" placeholder="Teléfono o correo"></label>
+      <label>Teléfono o contacto <input name="contact" maxlength="120" placeholder="Incluye el código de país"></label>
+      <label class="wide">Correo del cliente <input name="client_email" type="email" maxlength="180"></label>
       <label>Carrera <input name="career" maxlength="110"></label>
       <label>Universidad <input name="university" maxlength="150"></label>
       <label>Estado <select name="status"><option value="consulta">Consulta</option><option value="cotizado">Cotizado</option><option value="en_curso">En curso</option><option value="revision">En revisión</option><option value="cerrado">Cerrado</option></select></label>
       <label>Fecha de entrega <input name="due_date" type="date"></label>
-      <label class="wide">Servicio <select name="service_slug"></select></label>
-      <label class="wide">Notas de seguimiento <textarea name="notes" maxlength="3500" rows="4"></textarea></label>
+      <label>Servicio <select name="service_slug"></select></label>
+      <label>Responsable <select name="assignee_id"></select></label>
+      <label>Prioridad <select name="priority"><option value="normal">Normal</option><option value="alta">Alta</option><option value="baja">Baja</option></select></label>
+      <label>Fecha de seguimiento <input name="next_date" type="date"></label>
+      <label class="wide">Próximo paso <input name="next_action" maxlength="220" placeholder="Por ejemplo, revisar observaciones con el cliente"></label>
+      <label>Importe acordado (S/) <input name="price" inputmode="decimal" maxlength="10" placeholder="0.00"></label>
+      <label>Abonado (S/) <input name="paid" inputmode="decimal" maxlength="10" placeholder="0.00"></label>
+      <label class="wide">Descripción y observaciones <textarea name="notes" maxlength="3500" rows="3"></textarea></label>
       <p class="message wide" role="status"></p>
       <div class="actions wide"><button type="button" data-close>Cancelar</button><button type="submit" class="primary">Guardar proyecto</button></div>
     </form>
@@ -115,6 +152,45 @@
       <label class="check wide"><input type="checkbox" name="active"> Mostrar en el sitio y el cotizador</label>
       <p class="message wide" role="status"></p>
       <div class="actions wide"><button type="button" data-close>Cancelar</button><button type="submit" class="primary">Guardar servicio</button></div>
+    </form>
+  </dialog>
+  <dialog id="member-dialog" aria-labelledby="member-editor-title">
+    <form class="editor" id="member-form">
+      <div class="dialog-title wide"><h2 id="member-editor-title">Cuenta de colaborador</h2><button type="button" data-close aria-label="Cerrar edición de cuenta">×</button></div>
+      <label>Nombre <input name="name" required maxlength="100" autofocus></label>
+      <label>Usuario <input name="username" required maxlength="40" minlength="3" autocomplete="off"></label>
+      <label class="wide">Correo <input name="email" type="email" maxlength="180"></label>
+      <label class="wide">Contraseña temporal <input name="password" type="password" minlength="14" maxlength="128" autocomplete="new-password"></label>
+      <p class="help wide" id="member-password-hint">El colaborador deberá cambiarla al iniciar sesión.</p>
+      <label class="check wide"><input name="active" type="checkbox"> Cuenta activa</label>
+      <p class="message wide" role="status"></p>
+      <div class="actions wide"><button type="button" data-close>Cancelar</button><button type="submit" class="primary">Guardar cuenta</button></div>
+    </form>
+  </dialog>
+  <dialog id="history-dialog" aria-labelledby="history-title">
+    <div class="dialog-title"><h2 id="history-title">Seguimiento del proyecto</h2><button type="button" data-close aria-label="Cerrar seguimiento">×</button></div>
+    <p class="muted" id="history-project"></p>
+    <div class="history-actions">
+      <a id="history-whatsapp" class="link-button" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
+      <button type="button" data-admin id="history-email" hidden>Preparar correo</button>
+    </div>
+    <form class="stack note-editor" id="note-form">
+      <label>Agregar una nota <textarea name="note" required maxlength="1500" rows="3" placeholder="Qué se acordó o qué queda pendiente"></textarea></label>
+      <button type="submit">Registrar nota</button>
+      <p class="message" id="note-feedback" role="status"></p>
+    </form>
+    <ol id="history-entries" class="timeline"></ol>
+  </dialog>
+  <dialog id="mail-dialog" aria-labelledby="mail-title">
+    <form id="mail-form" class="editor">
+      <div class="dialog-title wide"><h2 id="mail-title">Correo del proyecto</h2><button type="button" data-close aria-label="Cerrar correo">×</button></div>
+      <label class="wide">Destinatario <input name="recipient" type="email" readonly></label>
+      <label class="wide">Plantilla <select name="template"><option value="followup">Seguimiento de avance</option><option value="due">Recordatorio de entrega</option><option value="custom">Mensaje libre</option></select></label>
+      <label class="wide">Asunto <input name="subject" maxlength="150" required></label>
+      <label class="wide">Mensaje <textarea name="message" maxlength="5000" required rows="6"></textarea></label>
+      <p class="help wide" id="mail-hint"></p>
+      <p class="message wide" id="mail-feedback" role="status"></p>
+      <div class="actions wide"><button type="button" data-close>Cancelar</button><a class="link-button" id="mail-local">Abrir en mi correo</a><button type="submit" class="primary" id="mail-send">Enviar por Gmail</button></div>
     </form>
   </dialog>
   <noscript><p class="shell">Activa JavaScript para usar el panel de gestión.</p></noscript>
