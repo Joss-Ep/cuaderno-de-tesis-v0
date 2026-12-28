@@ -29,11 +29,11 @@ const quoteTools = (() => {
     return isOther(selected) ? clean(custom, length) : clean(selected, length);
   }
 
-  function buildMessage(fields) {
+  function buildMessage(fields, selectedService = '') {
     const name = clean(fields.nombre, 80);
     const career = academicField(fields.carrera, fields.carrera_otra, 100);
     const university = academicField(fields.universidad, fields.universidad_otra, 120);
-    const service = Object.hasOwn(services, fields.servicio) ? services[fields.servicio] : '';
+    const service = clean(selectedService, 100) || (Object.hasOwn(services, fields.servicio) ? services[fields.servicio] : '');
     const stage = clean(fields.etapa, 90);
     const detail = clean(fields.detalle, 600);
     const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec(clean(fields.fecha, 10));

@@ -75,18 +75,22 @@
   scheduleProgress();
 
   const filters = all('[data-filter]');
-  const serviceCards = all('[data-category]');
   const serviceCount = select('#service-count');
+  const serviceGrid = select('#service-grid');
+  const servicesEmpty = select('#services-empty');
+  function showServiceCategory(value) {
+    let visible = 0;
+    all('[data-category]', serviceGrid).forEach((card) => {
+      card.hidden = value !== 'todos' && card.dataset.category !== value;
+      if (!card.hidden) visible += 1;
+    });
+    servicesEmpty.hidden = visible > 0;
+    serviceCount.textContent = visible === 1 ? '1 servicio visible.' : visible + ' servicios visibles.';
+  }
   filters.forEach((button) => {
     button.addEventListener('click', () => {
-      const value = button.dataset.filter;
       filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-      let visible = 0;
-      serviceCards.forEach((card) => {
-        card.hidden = value !== 'todos' && card.dataset.category !== value;
-        if (!card.hidden) visible += 1;
-      });
-      serviceCount.textContent = visible + ' servicios visibles.';
+      showServiceCategory(button.dataset.filter);
     });
   });
 
@@ -228,7 +232,8 @@
   });
 
   function currentMessage() {
-    return quoteTools.buildMessage(Object.fromEntries(new FormData(form)));
+    const label = quoteService.value ? quoteService.selectedOptions[0]?.textContent : '';
+    return quoteTools.buildMessage(Object.fromEntries(new FormData(form)), label);
   }
 
   function updatePreview() {
@@ -237,14 +242,60 @@
   }
 
   function chooseService(service) {
-    if (!Object.hasOwn(quoteTools.services, service)) return;
-    quoteService.value = service;
+    const exists = Array.from(quoteService.options).some((option) => option.value === service);
+    quoteService.value = exists ? service : '';
     updatePreview();
   }
 
-  all('[data-service]').forEach((link) => {
-    link.addEventListener('click', () => chooseService(link.dataset.service));
+  serviceGrid.addEventListener('click', (event) => {
+    const link = event.target.closest('[data-service]');
+    if (link) chooseService(link.dataset.service);
   });
+
+  async function refreshMirrorCatalog() {
+    const endpoint = document.body.dataset.catalog;
+    if (!endpoint?.startsWith('https://') || window.location.origin !== 'https://joss-ep.github.io') return;
+    try {
+      const response = await fetch(endpoint, { signal: AbortSignal.timeout(12000) });
+      if (!response.ok) return;
+      const { services } = await response.json();
+      if (!Array.isArray(services) || serviceGrid.contains(document.activeElement) ||
+          document.activeElement === quoteService) return;
+      const fragment = document.createDocumentFragment();
+      const previous = quoteService.value;
+      const [placeholder] = quoteService.options;
+      const other = Array.from(quoteService.options).find(option => option.value === 'otro');
+      const options = [placeholder];
+      for (const service of services) {
+        const card = document.createElement('article');
+        card.className = 'service-card';
+        card.dataset.category = service.category;
+        const label = document.createElement('p');
+        label.className = 'kicker';
+        label.textContent = service.label;
+        const title = document.createElement('h3');
+        title.textContent = service.title;
+        const description = document.createElement('p');
+        description.textContent = service.description;
+        const link = document.createElement('a');
+        link.className = 'text-link';
+        link.href = '#cotizar';
+        link.dataset.service = service.slug;
+        link.textContent = service.cta;
+        card.append(label, title, description, link);
+        fragment.append(card);
+        options.push(new Option(service.title, service.slug));
+      }
+      options.push(other);
+      serviceGrid.replaceChildren(fragment);
+      quoteService.replaceChildren(...options);
+      chooseService(previous);
+      showServiceCategory(select('[data-filter][aria-pressed="true"]').dataset.filter);
+    } catch {
+      // La copia de GitHub Pages conserva el catálogo incluido en el HTML.
+    }
+  }
+  refreshMirrorCatalog();
 
   readerQuote.addEventListener('click', (event) => {
     event.preventDefault();
@@ -334,7 +385,7 @@
       });
       const label = (current + 1) + ' de ' + slides.length;
       position.textContent = label;
-      if (announce) status.textContent = 'Fotografía ' + label + '.';
+      if (announce) status.textContent = 'Testimonio ' + label + '.';
     }
 
     function schedule() {

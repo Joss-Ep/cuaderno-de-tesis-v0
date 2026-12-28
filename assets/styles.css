@@ -559,3 +559,8 @@ summary::-webkit-details-marker{display:none}
   .gallery-controls .text-link{margin-left:0}
   .rank-chart{font-size:.73rem}
 }
+
+/* Testimonios autorizados con fotografías de referencia. */
+.gallery-slide blockquote{font-size:clamp(1.25rem,2.35vw,2.12rem);line-height:1.35;text-wrap:pretty}
+.gallery-author{margin-top:1.1rem;font-weight:700}
+.gallery-slide img{object-position:center}

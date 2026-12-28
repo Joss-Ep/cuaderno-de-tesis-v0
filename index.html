@@ -3,23 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f8f4ea">
   <meta name="description" content="Asesoría para tu tesis desde el título hasta la sustentación. Revisa tu proyecto, la metodología o el análisis estadístico con Ars Quaerendi.">
-  <meta property="og:title" content="Ars Quaerendi | Asesoría de investigación">
+  <meta property="og:title" content="Asesoría de tesis en Perú | Ars Quaerendi">
   <meta property="og:description" content="Encuentra asesoría para tu proyecto de tesis, tu análisis estadístico o tu sustentación.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_PE">
-  <title>Ars Quaerendi | Maqueta v0.3.2</title>
-  <link rel="icon" href="assets/img/favicon.png?v=0.3.2" type="image/png">
+  <link rel="canonical" href="https://joss-ep.github.io/cuaderno-de-tesis-v0/">
+  <meta property="og:url" content="https://joss-ep.github.io/cuaderno-de-tesis-v0/">
+  <meta property="og:site_name" content="Ars Quaerendi">
+  <meta property="og:image" content="https://joss-ep.github.io/cuaderno-de-tesis-v0/assets/img/editorial-1.webp">
+  <meta property="og:image:width" content="768">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Cuaderno de investigación abierto sobre un escritorio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Asesoría de tesis en Perú | Ars Quaerendi">
+  <meta name="twitter:description" content="Asesoría para tu proyecto de tesis, análisis estadístico y sustentación.">
+  <meta name="twitter:image" content="https://joss-ep.github.io/cuaderno-de-tesis-v0/assets/img/editorial-1.webp">
+  <meta name="twitter:image:alt" content="Cuaderno de investigación abierto sobre un escritorio">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type": "Organization", "@id": "https://joss-ep.github.io/cuaderno-de-tesis-v0/#organizacion", "name": "Ars Quaerendi", "url": "https://joss-ep.github.io/cuaderno-de-tesis-v0/", "logo": "https://joss-ep.github.io/cuaderno-de-tesis-v0/assets/img/favicon.png", "contactPoint": {"@type": "ContactPoint", "telephone": "+51 901 702 887", "contactType": "customer service", "availableLanguage": "es", "areaServed": "PE"}},
+      {"@type": "WebSite", "@id": "https://joss-ep.github.io/cuaderno-de-tesis-v0/#sitio", "url": "https://joss-ep.github.io/cuaderno-de-tesis-v0/", "name": "Ars Quaerendi", "inLanguage": "es-PE", "publisher": {"@id": "https://joss-ep.github.io/cuaderno-de-tesis-v0/#organizacion"}},
+      {"@type": "Service", "name": "Asesoría de tesis", "serviceType": "Asesoría en proyectos de tesis, análisis estadístico y sustentación", "provider": {"@id": "https://joss-ep.github.io/cuaderno-de-tesis-v0/#organizacion"}, "areaServed": {"@type": "Country", "name": "Perú"}}
+    ]
+  }
+  </script>
+  <title>Asesoría de tesis en Perú | Ars Quaerendi</title>
+  <link rel="icon" href="assets/img/favicon.png?v=1.0.0" type="image/png">
   <link rel="preload" href="assets/fonts/playfair-bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css?v=0.3.2">
-  <script defer src="assets/content.js?v=0.3.2"></script>
-  <script defer src="assets/quote.js?v=0.3.2"></script>
-  <script defer src="assets/reader-visuals.js?v=0.3.2"></script>
-  <script defer src="assets/app.js?v=0.3.2"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=1.0.0">
+  <script defer src="assets/content.js?v=1.0.0"></script>
+  <script defer src="assets/quote.js?v=1.0.0"></script>
+  <script defer src="assets/reader-visuals.js?v=1.0.0"></script>
+  <script defer src="assets/app.js?v=1.0.0"></script>
 </head>
-<body>
+<body data-catalog="api/services">
   <a class="skip" href="#contenido">Ir al contenido</a>
   <div class="reading-progress" aria-hidden="true"></div>
   <header class="site-header" id="inicio">
@@ -37,12 +59,6 @@
       <a href="#guias">Guías</a><a href="#servicios">Servicios</a><a href="#experiencias">Experiencias</a><a href="#preguntas">Preguntas frecuentes</a><a class="button" href="#cotizar">Solicitar cotización</a>
     </nav>
   </header>
-  <aside class="review-bar" aria-label="Versión de revisión">
-    <div class="wrap review-content">
-      <p><strong>Maqueta v0.3.2</strong><span> · Versión de revisión</span></p>
-      <a class="text-link" href="https://wa.me/51901702887?text=Hola%2C%20quiero%20compartir%20mis%20comentarios%20sobre%20la%20maqueta%20v0.3.2%20de%20Ars%20Quaerendi." target="_blank" rel="noopener noreferrer">Enviar comentarios</a>
-    </div>
-  </aside>
   <main id="contenido">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-grid">
@@ -80,6 +96,7 @@
         <button type="button" class="filter" data-filter="cierre" aria-pressed="false">Revisión y defensa</button>
       </div>
       <div class="service-grid" id="service-grid">
+        <!-- services:start -->
         <article class="service-card" data-category="proyecto"><p class="kicker">Proyecto</p><h3>Planteamiento y metodología</h3><p>Define qué vas a estudiar, formula tus objetivos y elige un diseño que te permita responder tu pregunta.</p><a class="text-link" href="#cotizar" data-service="metodologia">Cotizar metodología</a></article>
         <article class="service-card" data-category="proyecto"><p class="kicker">Proyecto</p><h3>Instrumentos y piloto</h3><p>Revisa si tus preguntas recogen lo que necesitas medir. Prepara la prueba piloto y analiza sus resultados.</p><a class="text-link" href="#cotizar" data-service="instrumentos">Cotizar instrumentos</a></article>
         <article class="service-card" data-category="datos"><p class="kicker">Datos</p><h3>Análisis estadístico</h3><p>Revisa tu base, elige las pruebas que correspondan al diseño e interpreta los resultados con SPSS, R o Excel, según el análisis.</p><a class="text-link" href="#cotizar" data-service="estadistica">Cotizar análisis</a></article>
@@ -91,8 +108,10 @@
         <article class="service-card" data-category="integral"><p class="kicker">Proyecto completo</p><h3>Proyecto completo con título</h3><p>Con tu título y la guía de tu universidad, trabajamos los objetivos, el marco teórico, el método y los instrumentos.</p><a class="text-link" href="#cotizar" data-service="proyecto_con_titulo">Cotizar con mi título</a></article>
         <article class="service-card" data-category="integral"><p class="kicker">Informe final</p><h3>Informe final completo</h3><p>A partir de tu proyecto aprobado y tus datos, revisamos los resultados, la discusión, las conclusiones y los anexos.</p><a class="text-link" href="#cotizar" data-service="informe_final">Cotizar informe final</a></article>
         <article class="service-card" data-category="integral"><p class="kicker">Tesis completa</p><h3>Acompañamiento integral de tesis</h3><p>Planificamos contigo el trabajo por etapas, desde la elección del tema hasta el ensayo de la sustentación.</p><a class="text-link" href="#cotizar" data-service="integral">Cotizar acompañamiento integral</a></article>
+        <!-- services:end -->
       </div>
       <p class="sr-only" id="service-count" role="status"></p>
+      <p id="services-empty" class="empty" hidden>Escríbenos para consultar sobre este servicio.</p>
     </section>
 
     <section class="cases-section" id="experiencias" aria-labelledby="cases-title">
@@ -100,20 +119,20 @@
         <div class="section-heading">
           <div><p class="kicker">Experiencias</p><h2 id="cases-title">Experiencias y ejemplos.</h2></div>
         </div>
-        <section class="experience-gallery" aria-label="Galería de testimonios de ejemplo">
-          <p class="gallery-note" id="gallery-notice">Galería de referencia con retratos, testimonios y valoraciones de ejemplo.</p>
+        <section class="experience-gallery" aria-label="Testimonios de asesoría">
+          <p class="gallery-note" id="gallery-notice">Fotografías referenciales por privacidad.</p>
           <div class="gallery-slides" aria-describedby="gallery-notice">
-            <figure class="gallery-slide is-current" aria-label="Muestra 1 de 3">
-              <img src="assets/img/galeria-01.webp" width="500" height="750" loading="lazy" alt="Retrato ilustrativo de una graduada con diploma en un patio">
-              <figcaption><p class="kicker">Testimonio de ejemplo</p><blockquote>«Llegué con varias ideas y no sabía cuál elegir. La asesoría me ayudó a definir el tema y a explicar mi proyecto».</blockquote><p class="gallery-rating"><span aria-hidden="true">★★★★★</span> Valoración de ejemplo · 5/5</p><p class="gallery-topic">Proyecto de investigación</p></figcaption>
+            <figure class="gallery-slide is-current" aria-hidden="false" aria-label="Testimonio 1 de 3">
+              <img src="assets/img/editorial-1.webp" width="768" height="512" loading="lazy" alt="Cuaderno abierto y bolígrafo sobre un escritorio">
+              <figcaption><p class="kicker">Proyecto de investigación</p><blockquote>«Debido a mi actividad laboral, me resultaba complicado elaborar el trabajo. Agradezco sinceramente el apoyo recibido y las facilidades brindadas para completar mi tesis. Ahora estoy en condiciones de finalizar mi titulación.»</blockquote><p class="gallery-author">Daniel</p></figcaption>
             </figure>
-            <figure class="gallery-slide" aria-hidden="true" aria-label="Muestra 2 de 3">
-              <img src="assets/img/galeria-02.webp" width="500" height="750" loading="lazy" alt="Retrato ilustrativo de un graduado con una carpeta en un campus">
-              <figcaption><p class="kicker">Testimonio de ejemplo</p><blockquote>«Tenía las tablas listas, pero me costaba interpretarlas. Después de revisarlas, pude explicar qué mostraban mis resultados».</blockquote><p class="gallery-rating"><span aria-hidden="true">★★★★★</span> Valoración de ejemplo · 5/5</p><p class="gallery-topic">Análisis de resultados</p></figcaption>
+            <figure class="gallery-slide" aria-hidden="true" aria-label="Testimonio 2 de 3">
+              <img src="assets/img/editorial-4.webp" width="768" height="512" loading="lazy" alt="Documentos de investigación junto a una taza y un lápiz">
+              <figcaption><p class="kicker">Acompañamiento de tesis</p><blockquote>«Buscamos soluciones en diversas empresas del sector, pero ninguna nos ofreció la atención personalizada y el seguimiento continuo que recibimos aquí. El servicio es excelente, ¡100% recomendado!»</blockquote><p class="gallery-author">Jesús y Eleuterio</p></figcaption>
             </figure>
-            <figure class="gallery-slide" aria-hidden="true" aria-label="Muestra 3 de 3">
-              <img src="assets/img/galeria-03.webp" width="500" height="750" loading="lazy" alt="Retrato ilustrativo de una graduada con un diploma cerca de una ventana">
-              <figcaption><p class="kicker">Testimonio de ejemplo</p><blockquote>«Ensayar las preguntas me ayudó a explicar mi método y a llegar a la sustentación con más calma».</blockquote><p class="gallery-rating"><span aria-hidden="true">★★★★★</span> Valoración de ejemplo · 5/5</p><p class="gallery-topic">Preparación de sustentación</p></figcaption>
+            <figure class="gallery-slide" aria-hidden="true" aria-label="Testimonio 3 de 3">
+              <img src="assets/img/guia-03.webp" width="496" height="660" loading="lazy" alt="Hoja impresa con un gráfico de dispersión">
+              <figcaption><p class="kicker">Análisis de resultados y sustentación</p><blockquote>«La explicación fue muy completa y la capacitación, detallada en temas de gestión y estadísticas. Gracias a este servicio, pude sustentar mis ideas con mayor fluidez y comprensión del tema estadístico. Lo recomiendo ampliamente.»</blockquote><p class="gallery-author">Carlos</p></figcaption>
             </figure>
           </div>
           <div class="gallery-controls" hidden>
@@ -190,7 +209,7 @@
               <label class="other-choice" data-other="universidad" hidden>Especifica tu universidad<input type="text" name="universidad_otra" maxlength="120" disabled></label>
             </div>
             <label>Servicio<select name="servicio" id="quote-service" required>
-              <option value="">Selecciona un servicio</option><option value="metodologia">Planteamiento y metodología</option><option value="instrumentos">Instrumentos y piloto</option><option value="estadistica">Análisis estadístico</option><option value="resultados">Tablas y visualización</option><option value="revision">Observaciones y formato</option><option value="sustentacion">Preparación de sustentación</option><option value="tema_titulo">Formulación de tema y título</option><option value="proyecto_sin_titulo">Proyecto completo sin título</option><option value="proyecto_con_titulo">Proyecto completo con título</option><option value="informe_final">Informe final completo</option><option value="integral">Acompañamiento integral de tesis</option><option value="otro">Otro trabajo o consulta</option>
+              <option value="">Selecciona un servicio</option><!-- options:start --><option value="metodologia">Planteamiento y metodología</option><option value="instrumentos">Instrumentos y piloto</option><option value="estadistica">Análisis estadístico</option><option value="resultados">Tablas y visualización</option><option value="revision">Observaciones y formato</option><option value="sustentacion">Preparación de sustentación</option><option value="tema_titulo">Formulación de tema y título</option><option value="proyecto_sin_titulo">Proyecto completo sin título</option><option value="proyecto_con_titulo">Proyecto completo con título</option><option value="informe_final">Informe final completo</option><option value="integral">Acompañamiento integral de tesis</option><!-- options:end --><option value="otro">Otro trabajo o consulta</option>
             </select></label>
             <label>Etapa<select name="etapa" required>
               <option value="">Selecciona una etapa</option><option>Estoy definiendo el tema</option><option>Tengo un proyecto</option><option>Estoy recolectando datos</option><option>Ya tengo datos o resultados</option><option>Tengo observaciones</option><option>Voy a sustentar</option><option>Todavía no tengo tema ni título</option><option>Tengo tema y me falta el título</option><option>Tengo título y voy a iniciar el proyecto</option><option>Mi proyecto está aprobado</option><option>Estoy redactando mi informe final</option><option>Tengo el informe final listo</option><option>Otra etapa</option>
@@ -232,7 +251,7 @@
     <div class="wrap footer-grid">
       <div><a class="wordmark" href="#inicio">Ars <i>Quaerendi</i></a><p>Asesoría en metodología, datos y sustentación.</p></div>
       <nav aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#guias">Guías</a><a href="#preguntas">Preguntas frecuentes</a></nav>
-      <div class="footer-contacts"><a href="https://wa.me/51901702887" target="_blank" rel="noopener noreferrer">Principal · +51 901 702 887</a><a href="https://wa.me/51935399058" target="_blank" rel="noopener noreferrer">Alternativo · +51 935 399 058</a><button class="text-link" type="button" data-info="privacidad">Privacidad</button></div>
+      <div class="footer-contacts"><a href="https://wa.me/51901702887" target="_blank" rel="noopener noreferrer">Principal · +51 901 702 887</a><a href="https://wa.me/51935399058" target="_blank" rel="noopener noreferrer">Alternativo · +51 935 399 058</a><button class="text-link" type="button" data-info="privacidad">Privacidad</button><a class="admin-link" href="panel/">Acceso interno</a></div>
     </div>
   </footer>
   <aside class="quick-contact" aria-label="Contacto rápido">

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /panel/
+Disallow: /api/admin/
+Sitemap: https://joss-ep.github.io/cuaderno-de-tesis-v0/sitemap.xml

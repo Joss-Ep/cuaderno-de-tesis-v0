@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de gestión | Ars Quaerendi</title>
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="admin.css?v=1.0.0">
+  <script src="admin.js?v=1.0.0" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class="mast">
+    <a class="brand" href="../">Ars <i>Quaerendi</i></a>
+    <a class="muted" href="../">Ver sitio público</a>
+  </header>
+  <main class="shell" id="contenido">
+    <p id="loading" class="muted" role="status">Abriendo el panel…</p>
+    <section class="access" id="access" hidden aria-labelledby="access-title">
+      <div class="access-image">
+      </div>
+      <div class="access-content">
+        <p class="kicker">ACCESO INTERNO</p>
+        <h1 id="access-title">Panel de gestión</h1>
+        <p id="access-copy" class="muted">Inicia sesión para revisar tus proyectos y servicios.</p>
+        <form class="stack" id="login-form">
+          <label>Usuario <input name="username" autocomplete="username" required maxlength="40"></label>
+          <label>Contraseña <input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+          <button class="primary" type="submit">Ingresar al panel</button>
+        </form>
+        <form class="stack" id="setup-form" hidden>
+          <label>Nombre <input name="name" autocomplete="name" required maxlength="100"></label>
+          <label>Código de configuración <input name="code" type="password" autocomplete="off" required maxlength="256" aria-describedby="setup-hint"></label>
+          <p class="help" id="setup-hint">Puedes consultar el código en la variable ADMIN_SETUP_TOKEN del servicio en Render.</p>
+          <label>Contraseña para admin <input name="password" type="password" autocomplete="new-password" required minlength="14" maxlength="128"></label>
+          <p class="help">Usa al menos 14 caracteres.</p>
+          <button class="primary" type="submit">Activar mi cuenta</button>
+        </form>
+        <p class="message" id="auth-message" role="status"></p>
+      </div>
+    </section>
+    <section id="workspace" hidden aria-labelledby="workspace-title">
+      <div class="workspace-intro">
+        <div><p class="kicker">GESTIÓN INTERNA</p><h1 id="workspace-title">Panel de gestión</h1><p class="muted" id="welcome"></p></div>
+        <button type="button" id="logout">Cerrar sesión</button>
+      </div>
+      <nav class="tabs" aria-label="Secciones del panel">
+        <button type="button" data-view="projects" aria-current="page">Proyectos</button>
+        <button type="button" data-view="services">Servicios</button>
+        <button type="button" data-view="profile">Mi perfil</button>
+      </nav>
+      <p class="message" id="feedback" role="status"></p>
+      <section class="sheet" id="view-projects" aria-labelledby="projects-title">
+        <div class="section-top">
+          <div><h2 id="projects-title">Proyectos</h2><p class="muted">Revisa el estado, las fechas y las notas de cada encargo.</p></div>
+          <button class="primary" type="button" id="new-project">Nuevo proyecto</button>
+        </div>
+        <form class="toolbar" id="project-filters" role="search" aria-label="Filtrar proyectos">
+          <label>Buscar <input type="search" name="q" maxlength="100" placeholder="Proyecto, cliente o universidad"></label>
+          <label>Estado <select name="status"><option value="">Todos los estados</option><option value="consulta">Consulta</option><option value="cotizado">Cotizado</option><option value="en_curso">En curso</option><option value="revision">En revisión</option><option value="cerrado">Cerrado</option></select></label>
+          <label class="check"><input type="checkbox" name="archived"> Ver archivados</label>
+          <button type="submit">Aplicar filtros</button>
+        </form>
+        <div id="project-list" class="records"></div>
+        <div class="pager" id="project-pager" hidden><button type="button" id="previous-page">Anterior</button><span id="page-position"></span><button type="button" id="next-page">Siguiente</button></div>
+      </section>
+      <section class="sheet" id="view-services" hidden aria-labelledby="services-title">
+        <div class="section-top">
+          <div><h2 id="services-title">Servicios</h2><p class="muted">Edita el catálogo que los visitantes ven y eligen al cotizar.</p></div>
+          <button class="primary" type="button" id="new-service">Nuevo servicio</button>
+        </div>
+        <div id="service-list" class="records"></div>
+      </section>
+      <section class="sheet" id="view-profile" hidden aria-labelledby="profile-title">
+        <h2 id="profile-title">Mi perfil</h2>
+        <p class="muted">Configura tu nombre, usuario, correo y contraseña.</p>
+        <form class="editor profile" id="profile-form">
+          <label>Nombre <input name="name" autocomplete="name" required maxlength="100"></label>
+          <label>Usuario <input name="username" autocomplete="username" required maxlength="40" minlength="3" pattern="[a-z0-9_][a-z0-9_.\-]{2,39}"></label>
+          <label class="wide">Correo <input name="email" type="email" autocomplete="email" maxlength="180"></label>
+          <label>Contraseña actual <input name="currentPassword" type="password" autocomplete="current-password" maxlength="128" aria-describedby="profile-hint"></label>
+          <label>Nueva contraseña <input name="password" type="password" autocomplete="new-password" minlength="14" maxlength="128" aria-describedby="profile-hint"></label>
+          <p class="help wide" id="profile-hint">Confirma tu contraseña actual si cambias el usuario o la contraseña. La nueva debe tener al menos 14 caracteres.</p>
+          <div class="actions wide"><button type="submit" class="primary">Guardar perfil</button></div>
+        </form>
+      </section>
+    </section>
+  </main>
+  <dialog id="project-dialog" aria-labelledby="project-editor-title">
+    <form class="editor" id="project-form">
+      <div class="dialog-title wide"><h2 id="project-editor-title">Proyecto</h2><button type="button" data-close aria-label="Cerrar edición de proyecto">×</button></div>
+      <label class="wide">Nombre del proyecto <input name="title" required maxlength="180" autofocus></label>
+      <label>Cliente <input name="client" required maxlength="150"></label>
+      <label>Contacto <input name="contact" maxlength="120" placeholder="Teléfono o correo"></label>
+      <label>Carrera <input name="career" maxlength="110"></label>
+      <label>Universidad <input name="university" maxlength="150"></label>
+      <label>Estado <select name="status"><option value="consulta">Consulta</option><option value="cotizado">Cotizado</option><option value="en_curso">En curso</option><option value="revision">En revisión</option><option value="cerrado">Cerrado</option></select></label>
+      <label>Fecha de entrega <input name="due_date" type="date"></label>
+      <label class="wide">Servicio <select name="service_slug"></select></label>
+      <label class="wide">Notas de seguimiento <textarea name="notes" maxlength="3500" rows="4"></textarea></label>
+      <p class="message wide" role="status"></p>
+      <div class="actions wide"><button type="button" data-close>Cancelar</button><button type="submit" class="primary">Guardar proyecto</button></div>
+    </form>
+  </dialog>
+  <dialog id="service-dialog" aria-labelledby="service-editor-title">
+    <form class="editor" id="service-form">
+      <div class="dialog-title wide"><h2 id="service-editor-title">Servicio</h2><button type="button" data-close aria-label="Cerrar edición de servicio">×</button></div>
+      <label class="wide">Nombre público <input name="title" required maxlength="100" autofocus></label>
+      <label>Categoría <select name="category"><option value="proyecto">Proyecto</option><option value="integral">Proceso completo</option><option value="datos">Datos y resultados</option><option value="cierre">Revisión y defensa</option></select></label>
+      <label>Etiqueta <input name="label" required maxlength="50" placeholder="Por ejemplo, metodología"></label>
+      <label class="wide">Descripción <textarea name="description" required maxlength="500" rows="4"></textarea></label>
+      <label>Texto del enlace <input name="cta" required maxlength="60" placeholder="Por ejemplo, Cotizar asesoría"></label>
+      <label>Orden <input name="position" type="number" required min="1" max="9999" step="1"></label>
+      <label class="check wide"><input type="checkbox" name="active"> Mostrar en el sitio y el cotizador</label>
+      <p class="message wide" role="status"></p>
+      <div class="actions wide"><button type="button" data-close>Cancelar</button><button type="submit" class="primary">Guardar servicio</button></div>
+    </form>
+  </dialog>
+  <noscript><p class="shell">Activa JavaScript para usar el panel de gestión.</p></noscript>
+</body>
+</html>
